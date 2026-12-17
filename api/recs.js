@@ -3,7 +3,13 @@ function clean(r) {
   r = r || {};
   const id = Number(r.id), n = Number(r.n);
   if (!Number.isFinite(id) || !Number.isFinite(n) || !/^\d{4}-\d{2}-\d{2}$/.test(r.fecha || '') || !['parcial', 'completo'].includes(r.estado)) return null;
-  return { id, n, fecha: r.fecha, hecho: String(r.hecho || '').slice(0, 2000), falta: String(r.falta || '').slice(0, 2000), estado: r.estado };
+  return {
+    id, n, fecha: r.fecha,
+    cap: String(r.cap || '').trim().slice(0, 60), // capitán que sacó el grupo
+    hecho: String(r.hecho || '').slice(0, 2000),
+    falta: String(r.falta || '').slice(0, 2000),
+    estado: r.estado
+  };
 }
 module.exports = async (req, res) => {
   if (!guard(req, res)) return;
