@@ -143,6 +143,7 @@ if(BACK){try{CODE=localStorage.getItem("rt_code")||""}catch(e){}}
 const Z={f:{n:"Felicidad",c:"var(--zf)"},h:{n:"Hayuelos",c:"var(--zh)"},v:{n:"Villemar",c:"var(--zv)"},r:{n:"Robles",c:"var(--zr)"},esp:{n:"Especial",c:"var(--zesp)"}};
 const ZK=["f","h","v","r","esp"];
 const $=id=>document.getElementById(id);
+const isAdm=()=>ROLE==="admin"&&BACK;
 const pad=n=>String(n).padStart(2,"0");
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),3200)}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -222,7 +223,7 @@ function renderForm(){
   const h=$("hint");if(!editId&&r&&r.falta){h.style.display="block";h.innerHTML=`<b>Pendiente del ${fmt(r.fecha)}:</b> ${esc(r.falta)}`}else h.style.display="none"}
 function recHtml(acts,r){const t=T[r.terr];return `<div class="rec"><h4>Territorio ${pad(t.n)} <span class="zt" style="background:${Z[t.z].c}">${Z[t.z].n}</span> <span class="tag ${r.estado}">${r.estado==="completo"?"Completo":"Con pendientes"}</span> <span class="date">${fmt(r.fecha)}</span></h4>
 ${r.cap?`<p><span class="k">Capitán:</span> ${esc(r.cap)}</p>`:""}${r.hecho?`<p><span class="k">Se realizó:</span> ${esc(r.hecho)}</p>`:""}${r.falta?`<p><span class="k">Faltó:</span> ${esc(r.falta)}</p>`:""}
-${acts?`<div class="acts"><button data-e="${r.id}">Editar</button><button class="d" data-d="${r.id}">Eliminar</button></div>`:""}</div>`}
+${acts?`<div class="acts"><button data-e="${r.id}">Editar</button>${isAdm()?`<button class="d" data-d="${r.id}">Eliminar</button>`:""}</div>`:""}</div>`}
 function renderList(){
   const q=$("q").value.toLowerCase(),ft=$("fT").value,fe=$("fE").value;
   const rows=S.recs.filter(r=>r.terr<N&&(ft===""||r.terr===+ft)&&(!fe||r.estado===fe)&&(!q||(r.hecho+" "+r.falta+" "+(r.cap||"")+" "+tname(r.terr)).toLowerCase().includes(q))).sort((a,b)=>b.fecha.localeCompare(a.fecha)||b.id-a.id);
@@ -266,7 +267,7 @@ $("save").onclick=async()=>{
 $("list").onclick=async e=>{
   const ed=e.target.dataset.e,de=e.target.dataset.d;
   if(ed){const r=S.recs.find(x=>x.id===+ed);selected=r.terr;resetForm();editId=r.id;$("fecha").value=r.fecha;$("cap").value=r.cap||"";$("hecho").value=r.hecho;$("falta").value=r.falta;setEstado(r.estado);$("formTitle").textContent="Editar registro";renderForm();go("reg",3)}
-  if(de&&confirm("¿Eliminar este registro?")){try{await api("/api/recs?id="+de,{method:"DELETE"});S.recs=S.recs.filter(r=>r.id!==+de);renderAll();toast("Registro eliminado")}catch(x){toast("No se eliminó: "+x.message)}}};
+  if(de&&isAdm()&&confirm("¿Eliminar este registro?")){try{await api("/api/recs?id="+de,{method:"DELETE"});S.recs=S.recs.filter(r=>r.id!==+de);renderAll();toast("Registro eliminado")}catch(x){toast("No se eliminó: "+x.message)}}};
 ["q","fT","fE"].forEach(id=>$(id).addEventListener("input",renderList));
 
 /* ---------- datos ---------- */
