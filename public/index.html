@@ -63,6 +63,7 @@ dialog{border:1px solid var(--line);border-radius:12px;background:var(--panel);c
 .toast{position:fixed;bottom:calc(92px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:30;max-width:90%;text-align:center}.toast.on{opacity:1}
 .gate{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:18px;z-index:40}
 .gate .box{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px;max-width:380px;width:100%}.gate h2{margin:0 0 4px}.gate p{margin:0 0 12px;color:var(--mute);font-size:.9rem}.gate .err{color:var(--danger);font-size:.85rem;min-height:1.2em;margin:8px 0 0}
+.rrow{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding:10px 0}.rrow:first-child{border-top:0}.rrow b{font-size:1.02rem}
 .prev{display:block;max-width:100%;max-height:220px;border-radius:8px;border:1px solid var(--line);margin-top:8px}
 :focus-visible{outline:3px solid var(--acc)!important;outline-offset:2px}[hidden]{display:none!important}
 </style></head><body>
@@ -117,6 +118,9 @@ dialog{border:1px solid var(--line);border-radius:12px;background:var(--panel);c
 <section class="pg" id="pg_mas" hidden>
   <div class="card"><h2>Datos</h2><div class="row" style="margin-top:0"><button id="csv">Exportar a CSV</button><button id="bk">Descargar respaldo</button><button id="rs">Restaurar respaldo</button><input type="file" id="file" accept=".json" hidden></div>
   <p class="note">Los registros se guardan en la base de datos y todos los hermanos ven lo mismo. La página se actualiza sola cada minuto.</p></div>
+  <div class="card" id="resetCard" hidden><h2>Reiniciar ciclo <small>solo administrador</small></h2>
+    <p class="note" style="margin:0 0 6px">Borra los registros del grupo y deja sus territorios como «sin registro». Antes de borrar se descarga un respaldo automático.</p>
+    <div id="resetList"></div></div>
   <div class="card" id="adminCard" hidden><h2>Administrar territorios <small>solo administrador</small></h2>
     <label for="aSel">Territorio</label><select id="aSel"></select>
     <label for="aN">Número</label><input id="aN" type="number" min="1">
@@ -170,7 +174,7 @@ async function load(silent){
     if(!silent){toast("No hay conexión con el servidor");$("gErr").textContent="No hay conexión con el servidor. Reintenta."}return false}}
 function ready(){
   $("gate").hidden=true;$("sub").textContent=`Fontibón · Los Robles (33829) · ${N} territorios`;
-  const adm=ROLE==="admin"&&BACK;$("logout").hidden=!adm;$("adminCard").hidden=!adm;
+  const adm=ROLE==="admin"&&BACK;$("logout").hidden=!adm;$("adminCard").hidden=!adm;$("resetCard").hidden=!adm;
   selected=Math.max(0,Math.min(selected,N-1));renderAll();fillAdmin();if(!adminDirty)loadAdmin();
   if(!migChecked){migChecked=true;offerMigration()}}
 function offerMigration(){try{if(localStorage.getItem("rt_mig"))return;localStorage.setItem("rt_mig","1");const raw=localStorage.getItem(KEY),d=raw&&JSON.parse(raw);
@@ -229,7 +233,7 @@ function renderList(){
   const rows=S.recs.filter(r=>r.terr<N&&(ft===""||r.terr===+ft)&&(!fe||r.estado===fe)&&(!q||(r.hecho+" "+r.falta+" "+(r.cap||"")+" "+tname(r.terr)).toLowerCase().includes(q))).sort((a,b)=>b.fecha.localeCompare(a.fecha)||b.id-a.id);
   $("list").innerHTML=rows.length?rows.map(recHtml.bind(null,true)).join(""):'<div class="empty">No hay registros con estos filtros.</div>'}
 function fillSelects(){const f=$("fT").value;$("fT").innerHTML='<option value="">Todos los territorios</option>'+T.map((t,i)=>`<option value="${i}">${esc(tname(i))}</option>`).join("");$("fT").value=f}
-function renderAll(){fillSelects();renderHome();renderZones();renderTiles();renderForm();renderList();show()}
+function renderAll(){fillSelects();renderHome();renderZones();renderTiles();renderForm();renderList();renderReset();show()}
 
 /* ---------- flujo de registro ---------- */
 function setEstado(v){estado=v;document.querySelectorAll("#estado button").forEach(b=>{b.classList.toggle("on",b.dataset.v===v);b.setAttribute("aria-checked",b.dataset.v===v)})}
@@ -307,6 +311,24 @@ $("aSave").onclick=async()=>{
 $("aDel").onclick=async()=>{const t=T.find(x=>x.n===+$("aSel").value);if(!t)return;const k=S.recs.filter(r=>r.n===t.n).length;
   if(!confirm(`¿Eliminar el territorio ${pad(t.n)}${k?` y sus ${k} registros`:""}? No se puede deshacer.`))return;
   try{await api("/api/terr?n="+t.n,{method:"DELETE"});$("aSel").value="";adminDirty=false;await load(true);loadAdmin();toast("Territorio eliminado")}catch(e){toast("No se eliminó: "+e.message)}};
+
+/* ---------- reiniciar ciclo (admin) ---------- */
+function renderReset(){
+  const cnt=k=>S.recs.filter(r=>T[r.terr]&&(!k||T[r.terr].z===k)).length;
+  const row=(k,l)=>`<div class="rrow"><div><b>${l}</b><br><span class="sub">${cnt(k)} registros</span></div><button class="d" data-k="${k||"all"}" ${cnt(k)?"":"disabled"}>Reiniciar</button></div>`;
+  $("resetList").innerHTML=ZK.map(k=>row(k,Z[k].n)).join("")+row("","Todos los grupos")}
+$("resetList").onclick=async e=>{
+  const b=e.target.closest("button");if(!b||!isAdm())return;
+  const k=b.dataset.k==="all"?"":b.dataset.k,label=k?"el grupo "+Z[k].n:"TODOS los grupos";
+  const list=S.recs.filter(r=>T[r.terr]&&(!k||T[r.terr].z===k));if(!list.length)return;
+  if(!confirm(`Vas a reiniciar ${label}: se borrarán ${list.length} registros y sus territorios quedarán «sin registro».\n\nSe descargará un respaldo antes de borrar. ¿Continuar?`))return;
+  download("respaldo-antes-de-reiniciar-"+(k||"todos")+"-"+today()+".json",JSON.stringify({recs:list.map(({terr,...r})=>r)},null,2),"application/json");
+  document.querySelectorAll("#resetList button").forEach(x=>x.disabled=true);let fail=0,done=0;
+  for(let i=0;i<list.length;i+=5){
+    await Promise.all(list.slice(i,i+5).map(r=>api("/api/recs?id="+r.id,{method:"DELETE"}).catch(()=>{fail++})));
+    done=Math.min(i+5,list.length);toast(`Reiniciando… ${done} de ${list.length}`)}
+  await load(true);renderReset();
+  toast(fail?`Se reinició con ${fail} errores: revisa y repite`:`Listo: ${label} reiniciado`)};
 
 /* ---------- acceso y actualización ---------- */
 function boot(){if(BACK){try{CODE=CODE||localStorage.getItem("rt_code")||""}catch(e){}}else{CODE="";$("gate").hidden=true}
