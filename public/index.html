@@ -1,248 +1,153 @@
 <!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#14564a">
-<title>Seguimiento de territorios · Fontibón Los Robles</title>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#14564a"><title>Seguimiento de territorios · Fontibón Los Robles</title>
 <style>
-:root{--bg:#eef2f0;--panel:#fff;--ink:#14231f;--mute:#5d6e68;--line:#d6dfdb;--soft:#f5f8f6;
---ok:#1f7a5a;--part:#e3a300;--none:#d5ddd9;--acc:#14564a;--danger:#b3372f;
---zf:#7a7f87;--zh:#2e9e7a;--zv:#e8892b;--zr:#8e63c7;--zesp:#795548;--r:12px}
-@media (prefers-color-scheme:dark){:root{--bg:#0e1613;--panel:#16211d;--ink:#e6efeb;--mute:#93a8a0;--line:#2a3a34;--soft:#1b2823;--ok:#3fbf8f;--part:#f0b92e;--none:#2b3a35;--acc:#3fbf8f;--danger:#ff7a70}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,-apple-system,sans-serif}
-header.top{background:linear-gradient(120deg,#14564a,#1f7a5a);color:#fff}
-header.top .in{max-width:1180px;margin:0 auto;padding:22px 18px 70px}
-header.top h1{margin:0;font-size:1.65rem;letter-spacing:-.01em}
-header.top p{margin:4px 0 0;opacity:.85}
-.wrap{max-width:1180px;margin:-52px auto 0;padding:0 18px 48px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:18px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
-.card h2{font-size:1.05rem;margin:0 0 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.card h2 small{font-weight:400;color:var(--mute);font-size:.84rem}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
-.stat{background:var(--soft);border-radius:10px;padding:12px 14px}
-.stat b{font-size:1.9rem;display:block;line-height:1.05}
-.stat span{color:var(--mute);font-size:.84rem}
-.bar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--none);margin-top:14px}
-.bar i{display:block;transition:width .4s}
-.zstats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:14px}
-@media(max-width:760px){.zstats{grid-template-columns:repeat(2,1fr)}}
-.zs{font-size:.82rem;border-left:4px solid;padding:4px 8px;background:var(--soft);border-radius:4px}
-.zs b{display:block;font-size:.9rem}
-.main{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:start}
-@media(max-width:900px){.main{grid-template-columns:1fr}}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
-.chip{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:99px;padding:5px 12px;font:inherit;font-size:.84rem;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px}
-.chip i{width:10px;height:10px;border-radius:50%;display:inline-block}
+:root{--bg:#eef2f0;--panel:#fff;--ink:#14231f;--mute:#5d6e68;--line:#d6dfdb;--soft:#f5f8f6;--ok:#1f7a5a;--part:#e3a300;--none:#d5ddd9;--acc:#14564a;--danger:#b3372f;--zf:#7a7f87;--zh:#2e9e7a;--zv:#e8892b;--zr:#8e63c7;--zesp:#795548;--r:14px}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1613;--panel:#16211d;--ink:#e6efeb;--mute:#93a8a0;--line:#2a3a34;--soft:#1b2823;--ok:#3fbf8f;--part:#f0b92e;--none:#2b3a35;--acc:#3fbf8f;--danger:#ff7a70}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Segoe UI",system-ui,-apple-system,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+header.top{background:linear-gradient(120deg,#14564a,#1f7a5a);color:#fff;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 14px;position:relative}
+header.top h1{margin:0;font-size:1.25rem}header.top p{margin:2px 0 0;opacity:.85;font-size:.82rem}
+#logout{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:14px;background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.4);padding:5px 12px;font-size:.84rem}
+.wrap{max-width:760px;margin:0 auto;padding:14px 14px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.card h2{font-size:1.05rem;margin:0 0 10px}.card h2 small,.sub{font-weight:400;color:var(--mute);font-size:.85rem}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:var(--soft);border-radius:10px;padding:12px 14px}.stat b{font-size:2rem;display:block;line-height:1.05}.stat span{color:var(--mute);font-size:.85rem}
+.bar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--none);margin-top:14px}.bar i{display:block;transition:width .4s}
+.zl{display:grid;gap:10px}
+.zbtn{display:block;width:100%;text-align:left;border:1px solid var(--line);border-left:8px solid;background:var(--panel);border-radius:12px;padding:14px;font:inherit;color:var(--ink);cursor:pointer}
+.zbtn b{font-size:1.15rem;display:block}.zbtn span{color:var(--mute);font-size:.86rem}
+.mini{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--none);margin-top:8px}.mini i{display:block}
+.back{background:none;border:0;color:var(--acc);padding:4px 0;margin-bottom:8px;font-size:.95rem}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px}
+.chip{flex:none;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:99px;padding:8px 14px;font:inherit;font-size:.88rem;font-weight:600;cursor:pointer}
 .chip.on{background:var(--ink);color:var(--panel);border-color:var(--ink)}
-.zone{margin-bottom:12px}
-.zone h3{margin:0 0 6px;font-size:.86rem;color:var(--mute);font-weight:700;display:flex;align-items:center;gap:6px}
-.zone h3 i{width:10px;height:10px;border-radius:50%}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px}
-.tile{position:relative;border:0;border-bottom:5px solid;border-radius:8px;padding:8px 0 5px;text-align:center;font-weight:800;cursor:pointer;background:var(--none);color:var(--ink);font-size:1rem;line-height:1.1;transition:transform .1s}
-.tile small{display:block;font-size:.66rem;font-weight:600;opacity:.75}
-.tile:hover{transform:translateY(-1px)}
-.tile:active{transform:scale(.95)}
-.tile.completo{background:var(--ok);color:#fff}
-.tile.parcial{background:var(--part);color:#1a1400}
-.tile.sel{outline:3px solid var(--ink);outline-offset:2px}
-:focus-visible{outline:3px solid var(--acc)!important;outline-offset:2px}
-.legend{display:flex;gap:14px;font-size:.82rem;color:var(--mute);margin-top:6px;flex-wrap:wrap}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-.mapbox{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--none);height:380px}
-.mapbox iframe{border:0;width:100%;height:100%;display:block}
-.lock{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding:12px;background:transparent;cursor:pointer}
-.lock span{background:rgba(20,35,31,.85);color:#fff;font-size:.8rem;padding:6px 12px;border-radius:99px}
-.lock.off{display:none}
-.maptools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:8px;margin-top:10px}
+.tile{border:0;border-radius:10px;padding:12px 0 10px;text-align:center;font-weight:800;cursor:pointer;background:var(--none);color:var(--ink);font-size:1.15rem;line-height:1.1;min-height:60px}
+.tile small{display:block;font-size:.7rem;font-weight:600;opacity:.8}
+.tile.completo{background:var(--ok);color:#fff}.tile.parcial{background:var(--part);color:#1a1400}
+.legend{display:flex;gap:12px;font-size:.82rem;color:var(--mute);margin-top:12px;flex-wrap:wrap}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.sug{width:100%;justify-content:center;background:var(--acc);color:#fff;border-color:var(--acc);padding:13px;font-size:1rem}
 .selhead{display:flex;align-items:center;gap:12px;margin-bottom:10px}
-.badge{min-width:54px;height:54px;border-radius:12px;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:800}
-.selhead h3{margin:0;font-size:1.1rem}
-.selhead p{margin:0;color:var(--mute);font-size:.85rem}
-.thumb{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line);cursor:zoom-in}
-.thumb img{display:block;width:100%;height:auto}
-label{display:block;font-weight:600;font-size:.86rem;margin:10px 0 4px}
-input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink);font:inherit}
-textarea{min-height:76px;resize:vertical}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.hint{background:var(--soft);border-left:4px solid var(--part);padding:8px 12px;border-radius:6px;margin-top:10px;font-size:.87rem;display:none}
+.badge{min-width:56px;height:56px;border-radius:12px;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:800}
+.selhead h3{margin:0;font-size:1.1rem}.selhead p{margin:0;color:var(--mute);font-size:.85rem}
+.thumb{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line);margin-top:6px}.thumb img{display:block;width:100%;height:auto}
+.mapbox{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--none);height:320px;margin-top:10px}
+.mapbox iframe{border:0;width:100%;height:100%;display:block}
+.lock{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding:12px;cursor:pointer}.lock span{background:rgba(20,35,31,.85);color:#fff;font-size:.8rem;padding:6px 12px;border-radius:99px}.lock.off{display:none}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink);font:inherit;font-size:16px}
+textarea{min-height:84px;resize:vertical}
+.hint{background:var(--soft);border-left:4px solid var(--part);padding:10px 12px;border-radius:6px;margin-top:10px;font-size:.9rem;display:none}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-button,.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:9px 14px;border-radius:8px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
-button.p{background:var(--acc);color:#fff;border-color:var(--acc)}
-button.d{color:var(--danger)}
-.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.seg button{border:0;border-radius:0;flex:1}
-.seg button.on.parcial{background:var(--part);color:#1a1400}
-.seg button.on.completo{background:var(--ok);color:#fff}
-.filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin-bottom:10px}
-@media(max-width:700px){.filters{grid-template-columns:1fr}}
-.rec{border-top:1px solid var(--line);padding:12px 0}
-.rec:first-child{border-top:0}
-.rec h4{margin:0;font-size:.98rem;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.tag{font-size:.72rem;padding:2px 8px;border-radius:99px;font-weight:700}
+button,.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:11px 14px;border-radius:10px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button.p{background:var(--acc);color:#fff;border-color:var(--acc)}button.d{color:var(--danger)}
+.save{width:100%;justify-content:center;padding:15px;font-size:1.05rem}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}.seg button{border:0;border-radius:0;flex:1;justify-content:center;padding:14px 6px}
+.seg button.on.parcial{background:var(--part);color:#1a1400}.seg button.on.completo{background:var(--ok);color:#fff}
+.filters{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:10px}
+.rec{border-top:1px solid var(--line);padding:12px 0}.rec:first-child{border-top:0}
+.rec h4{margin:0;font-size:.98rem;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.tag,.zt{font-size:.72rem;padding:2px 8px;border-radius:99px;font-weight:700}.zt{color:#fff}
 .tag.completo{background:var(--ok);color:#fff}.tag.parcial{background:var(--part);color:#1a1400}
-.zt{font-size:.72rem;padding:2px 8px;border-radius:99px;color:#fff;font-weight:700}
 .date{color:var(--mute);font-weight:400;font-size:.86rem}
-.rec p{margin:5px 0 0;white-space:pre-wrap}
-.rec .k{font-weight:700;font-size:.8rem;color:var(--mute)}
-.rec .acts{margin-top:6px;display:flex;gap:6px}
-.rec .acts button{padding:4px 10px;font-size:.8rem}
+.rec p{margin:5px 0 0;white-space:pre-wrap}.rec .k{font-weight:700;font-size:.8rem;color:var(--mute)}
+.acts{margin-top:8px;display:flex;gap:8px}.acts button{padding:8px 14px;font-size:.85rem}
 .empty{color:var(--mute);text-align:center;padding:18px 0}
-dialog{border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);max-width:960px;width:94%;padding:14px}
-dialog::backdrop{background:rgba(0,0,0,.6)}
-dialog img{width:100%;border-radius:8px;display:block}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:9}
-.toast.on{opacity:1}
-.note{font-size:.8rem;color:var(--mute);margin-top:8px}
-
-[hidden]{display:none!important}
-@media(max-width:700px){input,select,textarea{font-size:16px}}
-header.top .in{position:relative}
-#logout{position:absolute;top:16px;right:16px;background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.4);padding:5px 12px;font-size:.84rem}
-#adminBtn{position:absolute;top:16px;right:84px;background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.4);padding:5px 12px;font-size:.84rem}
-.gate{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:18px;z-index:20}
-.gate .box{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px;max-width:380px;width:100%;box-shadow:0 4px 18px rgba(0,0,0,.08)}
-.gate h2{margin:0 0 4px}.gate p{margin:0 0 12px;color:var(--mute);font-size:.9rem}
-.gate .err{color:var(--danger);font-size:.85rem;min-height:1.2em;margin:8px 0 0}
+.note{font-size:.82rem;color:var(--mute);margin-top:8px}
+nav#nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--panel);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:10}
+nav#nav button{flex:1;flex-direction:column;gap:2px;border:0;border-radius:0;background:none;color:var(--mute);padding:9px 2px 8px;font-size:.74rem;justify-content:center}
+nav#nav button span{font-size:1.4rem;line-height:1}nav#nav button.on{color:var(--acc)}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);max-width:960px;width:94%;padding:14px}dialog::backdrop{background:rgba(0,0,0,.6)}dialog img{width:100%;border-radius:8px;display:block}
+.toast{position:fixed;bottom:calc(92px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:30;max-width:90%;text-align:center}.toast.on{opacity:1}
+.gate{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:18px;z-index:40}
+.gate .box{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px;max-width:380px;width:100%}.gate h2{margin:0 0 4px}.gate p{margin:0 0 12px;color:var(--mute);font-size:.9rem}.gate .err{color:var(--danger);font-size:.85rem;min-height:1.2em;margin:8px 0 0}
+.rrow{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding:10px 0}.rrow:first-child{border-top:0}.rrow b{font-size:1.02rem}
 .prev{display:block;max-width:100%;max-height:220px;border-radius:8px;border:1px solid var(--line);margin-top:8px}
-</style>
-</head>
-<body>
-<div class="gate" id="gate" hidden><form class="box" id="gForm"><h2>Acceso de administrador</h2><p>Escribe el código de administrador.</p>
-<input id="gCode" type="password" autocomplete="current-password" placeholder="Código" aria-label="Código de acceso"><div class="err" id="gErr" role="alert"></div>
-<div class="row" style="margin-top:8px"><button class="p" type="submit">Entrar</button></div></form></div>
-<header class="top"><div class="in">
-  <button id="logout" title="Cerrar sesión de administrador" hidden>Salir</button>
-  <h1>Seguimiento de territorios</h1>
-  <p id="sub">Fontibón · Los Robles (33829)</p>
-</div></header>
+:focus-visible{outline:3px solid var(--acc)!important;outline-offset:2px}[hidden]{display:none!important}
+</style></head><body>
+<div class="gate" id="gate" hidden><form class="box" id="gForm"><h2>Acceso de administrador</h2><p>Escribe el código de administrador.</p><input id="gCode" type="password" autocomplete="current-password" placeholder="Código" aria-label="Código de acceso"><div class="err" id="gErr" role="alert"></div><div class="row"><button class="p" type="submit">Entrar</button></div></form></div>
+
+<header class="top"><button id="logout" hidden>Salir</button><h1>Territorios</h1><p id="sub">Fontibón · Los Robles (33829)</p></header>
 
 <div class="wrap">
-  <section class="card" aria-label="Avance">
-    <div class="stats">
-      <div class="stat"><b id="sC">0</b><span>completos</span></div>
-      <div class="stat"><b id="sP">0</b><span>con pendientes</span></div>
-      <div class="stat"><b id="sN">0</b><span>sin registro</span></div>
-      <div class="stat"><b id="sPct">0%</b><span>de avance</span></div>
-    </div>
-    <div class="bar"><i id="bC" style="background:var(--ok);width:0"></i><i id="bP" style="background:var(--part);width:0"></i></div>
-    <div class="zstats" id="zstats"></div>
-  </section>
+<!-- INICIO -->
+<section class="pg" id="pg_inicio">
+  <div class="card"><h2>Avance general</h2>
+    <div class="stats"><div class="stat"><b id="sC">0</b><span>completos</span></div><div class="stat"><b id="sP">0</b><span>con pendientes</span></div><div class="stat"><b id="sN">0</b><span>sin registro</span></div><div class="stat"><b id="sPct">0%</b><span>de avance</span></div></div>
+    <div class="bar"><i id="bC" style="background:var(--ok);width:0"></i><i id="bP" style="background:var(--part);width:0"></i></div></div>
+  <div class="card"><h2>Por grupo <small>toca uno para registrar</small></h2><div class="zl" id="zstats"></div></div>
+  <div class="card"><h2>Últimos registros</h2><div id="recent"></div></div>
+</section>
 
-  <div class="main">
-    <section class="card">
-      <h2>Territorios <small>toca un número para verlo y registrar</small></h2>
-      <div class="chips" id="chips"></div>
-      <div id="zones"></div>
-      <div class="legend">
-        <span><i style="background:var(--ok)"></i>Completo</span>
-        <span><i style="background:var(--part)"></i>Con pendientes</span>
-        <span><i style="background:var(--none)"></i>Sin registro</span>
-        <span>· la franja inferior indica la zona</span>
-      </div>
-    </section>
-
-    <section class="card" id="selCard">
-      <div class="selhead">
-        <div class="badge" id="selBadge">01</div>
-        <div><h3 id="selTitle">Territorio 01</h3><p id="selSub"></p></div>
-      </div>
-      <div class="mapbox">
-        <iframe id="map" title="Mapa de territorios (solo lectura)" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-        <div class="lock" id="lock" title="Toca para mover el mapa"><span>🔒 Mapa de solo lectura · toca para desplazarlo</span></div>
-      </div>
-      <div class="maptools">
-        <a class="btn" id="openMap" target="_blank" rel="noopener">Abrir en Google My Maps ↗</a>
-        <a class="btn" id="route" target="_blank" rel="noopener">Cómo llegar ↗</a>
-        <button id="allMap">Ver todos</button>
-      </div>
-      <label style="margin-top:14px">Tarjeta del territorio</label>
-      <a class="thumb" id="thumb" title="Ampliar tarjeta"><img id="thumbImg" alt=""></a>
-      <p class="note">El mapa está incrustado en modo de visualización: no se puede editar desde aquí.</p>
-    </section>
+<!-- REGISTRAR -->
+<section class="pg" id="pg_reg" hidden>
+  <div id="v1"><div class="card"><h2>1. Elige el grupo</h2><div class="zl" id="zpick"></div><div class="row"><button class="sug" id="sugAll">⚡ Sugerirme el siguiente territorio</button></div></div></div>
+  <div id="v2" hidden><div class="card">
+    <button class="back" id="back2">← Cambiar de grupo</button>
+    <h2 id="zTitle">2. Elige la tarjeta</h2>
+    <div class="chips" id="sfchips"></div>
+    <button class="sug btn p" id="sugZ">⚡ Siguiente sugerido</button>
+    <div class="grid" id="tiles"></div>
+    <div class="legend"><span><i style="background:var(--ok)"></i>Completo</span><span><i style="background:var(--part)"></i>Con pendientes</span><span><i style="background:var(--none)"></i>Sin registro</span></div></div></div>
+  <div id="v3" hidden>
+    <div class="card"><button class="back" id="back3">← Volver</button>
+      <div class="selhead"><div class="badge" id="selBadge">01</div><div><h3 id="selTitle"></h3><p id="selSub"></p></div></div>
+      <a class="thumb" id="thumb" hidden><img id="thumbImg" alt=""></a>
+      <div class="tools"><button id="mapBtn">🗺 Ver mapa</button><a class="btn" id="route" target="_blank" rel="noopener">Cómo llegar</a><a class="btn" id="openMap" target="_blank" rel="noopener">My Maps</a></div>
+      <div class="mapbox" id="mapbox" hidden><iframe id="map" title="Mapa de territorios (solo lectura)" referrerpolicy="no-referrer-when-downgrade"></iframe><div class="lock" id="lock"><span>🔒 Toca para mover el mapa</span></div></div></div>
+    <div class="card"><h2 id="formTitle">3. Registro del territorio</h2>
+      <div class="hint" id="hint"></div>
+      <label for="fecha">Fecha</label><input type="date" id="fecha">
+      <label for="cap">Capitán que sacó el grupo</label><input id="cap" maxlength="60" autocomplete="off" placeholder="Nombre del capitán">
+      <label for="hecho">Qué se realizó</label><textarea id="hecho" placeholder="Ej.: se visitaron las manzanas 1 a 4"></textarea>
+      <label for="falta">Qué faltó</label><textarea id="falta" placeholder="Ej.: faltan las manzanas 5 y 6"></textarea>
+      <label>Estado del territorio</label>
+      <div class="seg" id="estado" role="radiogroup"><button type="button" data-v="parcial" class="on parcial" role="radio">Con pendientes</button><button type="button" data-v="completo" class="completo" role="radio">Completo</button></div>
+      <div class="row"><button class="p save" id="save">Guardar registro</button></div></div>
   </div>
+</section>
 
-  <section class="card" id="formCard">
-    <h2 id="formTitle">Nuevo registro</h2>
-    <div class="cols">
-      <div><label for="terr">Territorio</label><select id="terr"></select></div>
-      <div><label for="fecha">Fecha</label><input type="date" id="fecha"></div>
-    </div>
-    <label for="cap">Capitán que sacó el grupo</label>
-    <input id="cap" maxlength="60" autocomplete="off" placeholder="Nombre del capitán">
-    <div class="hint" id="hint"></div>
-    <div class="cols">
-      <div><label for="hecho">Qué se realizó</label><textarea id="hecho" placeholder="Ej.: se visitaron las manzanas 1 a 4"></textarea></div>
-      <div><label for="falta">Qué faltó</label><textarea id="falta" placeholder="Ej.: faltan las manzanas 5 y 6"></textarea></div>
-    </div>
-    <label>Estado del territorio</label>
-    <div class="seg" id="estado" role="radiogroup">
-      <button type="button" data-v="parcial" class="on parcial" role="radio">Con pendientes</button>
-      <button type="button" data-v="completo" class="completo" role="radio">Completo</button>
-    </div>
-    <div class="row">
-      <button class="p" id="save">Guardar registro</button>
-      <button id="cancel" style="display:none">Cancelar edición</button>
-    </div>
-  </section>
+<!-- HISTORIAL -->
+<section class="pg" id="pg_hist" hidden><div class="card"><h2>Historial</h2>
+  <div class="filters"><input type="search" id="q" placeholder="Buscar en el texto…" aria-label="Buscar"><select id="fT" aria-label="Filtrar por territorio"></select><select id="fE" aria-label="Filtrar por estado"><option value="">Todos los estados</option><option value="parcial">Con pendientes</option><option value="completo">Completos</option></select></div>
+  <div id="list"></div></div></section>
 
-  <section class="card">
-    <h2>Historial</h2>
-    <div class="filters">
-      <input type="search" id="q" placeholder="Buscar en el texto…" aria-label="Buscar">
-      <select id="fT" aria-label="Filtrar por territorio"></select>
-      <select id="fE" aria-label="Filtrar por estado">
-        <option value="">Todos los estados</option>
-        <option value="parcial">Con pendientes</option>
-        <option value="completo">Completos</option>
-      </select>
-    </div>
-    <div id="list"></div>
-  </section>
-
-  <section class="card">
-    <h2>Datos</h2>
-    <div class="row" style="margin-top:0">
-      <button id="csv">Exportar a CSV</button>
-      <button id="bk">Descargar respaldo</button>
-      <button id="rs">Restaurar respaldo</button>
-      <input type="file" id="file" accept=".json" hidden>
-    </div>
-    <p class="note">Los registros se guardan en la base de datos (MongoDB) y todos los hermanos ven lo mismo. La página se actualiza sola cada minuto.</p>
-  </section>
-  <section class="card" id="adminCard" hidden>
-    <h2>Administrar territorios <small>solo administrador</small></h2>
+<!-- MÁS -->
+<section class="pg" id="pg_mas" hidden>
+  <div class="card"><h2>Datos</h2><div class="row" style="margin-top:0"><button id="csv">Exportar a CSV</button><button id="bk">Descargar respaldo</button><button id="rs">Restaurar respaldo</button><input type="file" id="file" accept=".json" hidden></div>
+  <p class="note">Los registros se guardan en la base de datos y todos los hermanos ven lo mismo. La página se actualiza sola cada minuto.</p></div>
+  <div class="card" id="resetCard" hidden><h2>Reiniciar ciclo <small>solo administrador</small></h2>
+    <p class="note" style="margin:0 0 6px">Borra los registros del grupo y deja sus territorios como «sin registro». Antes de borrar se descarga un respaldo automático.</p>
+    <div id="resetList"></div></div>
+  <div class="card" id="adminCard" hidden><h2>Administrar territorios <small>solo administrador</small></h2>
     <label for="aSel">Territorio</label><select id="aSel"></select>
-    <div class="cols">
-      <div><label for="aN">Número</label><input id="aN" type="number" min="1"></div>
-      <div><label for="aC">Código (ej. F1)</label><input id="aC" maxlength="12"></div>
-    </div>
-    <div class="cols">
-      <div><label for="aZ">Zona</label><select id="aZ"></select></div>
-      <div><label for="aZm">Zoom del mapa</label><input id="aZm" type="number" min="1" max="21" value="18"></div>
-    </div>
+    <label for="aN">Número</label><input id="aN" type="number" min="1">
+    <label for="aC">Código (ej. F1)</label><input id="aC" maxlength="12">
+    <label for="aZ">Zona</label><select id="aZ"></select>
+    <label for="aZm">Zoom del mapa</label><input id="aZm" type="number" min="1" max="21" value="18">
     <label for="aLL">Coordenadas (lat, lng)</label><input id="aLL" placeholder="4.651858, -74.126129" inputmode="decimal">
-    <label for="aImg">Imagen de la tarjeta (se reduce automáticamente)</label><input id="aImg" type="file" accept="image/*">
-    <img id="aPrev" class="prev" alt="Vista previa" hidden>
+    <label for="aImg">Imagen de la tarjeta (se reduce automáticamente)</label><input id="aImg" type="file" accept="image/*"><img id="aPrev" class="prev" alt="Vista previa" hidden>
     <div class="row"><button class="p" id="aSave">Guardar territorio</button><button class="d" id="aDel" hidden>Eliminar territorio</button></div>
-    <p class="note">Para obtener las coordenadas: en Google Maps toca y mantén el punto y copia los dos números que aparecen.</p>
-  </section>
+    <p class="note">Coordenadas: en Google Maps toca y mantén el punto y copia los dos números.</p></div>
+</section>
 </div>
 
+<nav id="nav"><button data-t="inicio" class="on"><span>📊</span>Inicio</button><button data-t="reg"><span>✏️</span>Registrar</button><button data-t="hist"><span>📋</span>Historial</button><button data-t="mas"><span>⚙️</span>Más</button></nav>
 <dialog id="dlg"><img id="dlgImg" alt=""><div class="row"><a class="btn" id="dlgOpen" target="_blank" rel="noopener">Abrir en el mapa ↗</a><button id="dlgClose">Cerrar</button></div></dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
-const MID="1BftJm2BWTSjOo8aEKHCf6VfXn_AiIhI"; // ID de tu mapa de Google My Maps
-let T=[],N=0,S={recs:[]},CODE="",ROLE="",editId=null,selected=0,zf="",estado="parcial",pend=null,adminDirty=false,migChecked=false;
-let BACK=location.hash==="#admin"; // acceso trasero: abrir la página con #admin al final
+const MID="1BftJm2BWTSjOo8aEKHCf6VfXn_AiIhI";
+let T=[],N=0,S={recs:[]},CODE="",ROLE="",editId=null,selected=0,zf="",sf="",estado="parcial",pend=null,adminDirty=false,migChecked=false,tab="inicio",rv=1,lastMap=null;
+let BACK=location.hash==="#admin";
 const KEY="seguimiento-territorios-v4";
 if(BACK){try{CODE=localStorage.getItem("rt_code")||""}catch(e){}}
 const Z={f:{n:"Felicidad",c:"var(--zf)"},h:{n:"Hayuelos",c:"var(--zh)"},v:{n:"Villemar",c:"var(--zv)"},r:{n:"Robles",c:"var(--zr)"},esp:{n:"Especial",c:"var(--zesp)"}};
 const ZK=["f","h","v","r","esp"];
 const $=id=>document.getElementById(id);
+const isAdm=()=>ROLE==="admin"&&BACK;
 const pad=n=>String(n).padStart(2,"0");
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),3200)}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -250,163 +155,147 @@ const today=()=>{const d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+
 const fmt=f=>{if(!f)return"";const[a,m,d]=f.split("-");return d+"/"+m+"/"+a};
 const tname=i=>`${pad(T[i].n)} · ${Z[T[i].z].n} ${T[i].c}`;
 const viewUrl=t=>`https://www.google.com/maps/d/viewer?mid=${MID}&ll=${t.lat},${t.lng}&z=${t.zm}`;
-const embUrl=t=>t?`https://www.google.com/maps/d/embed?mid=${MID}&ll=${t.lat},${t.lng}&z=${t.zm}`:`https://www.google.com/maps/d/embed?mid=${MID}`;
+const embUrl=t=>`https://www.google.com/maps/d/embed?mid=${MID}&ll=${t.lat},${t.lng}&z=${t.zm}`;
 const imgUrl=t=>`/api/img?n=${t.n}&v=${t.iv||0}`+(BACK&&CODE?`&c=${encodeURIComponent(CODE)}`:"");
 
-/* ---------- conexión con el servidor ---------- */
+/* ---------- servidor ---------- */
 async function api(path,opt={}){
   const r=await fetch(path,{...opt,headers:{"Content-Type":"application/json","x-code":BACK?CODE:"",...(opt.headers||{})}});
   let j={};try{j=await r.json()}catch(e){}
   if(r.status===401&&BACK){const er=new Error(j.error||"Código incorrecto");er.auth=true;showGate(er.message);throw er}
-  if(!r.ok)throw new Error(j.error||"Error "+r.status);
-  return j;
-}
-function showGate(msg){CODE="";ROLE="";try{localStorage.removeItem("rt_code")}catch(e){}$("gate").hidden=false;$("gErr").textContent=msg||"";$("gCode").value=""}
+  if(!r.ok)throw new Error(j.error||"Error "+r.status);return j}
+function showGate(m){CODE="";ROLE="";try{localStorage.removeItem("rt_code")}catch(e){}$("gate").hidden=false;$("gErr").textContent=m||"";$("gCode").value=""}
 function apply(d){T=d.terr;N=T.length;ROLE=d.role;S.recs=d.recs;reindex()}
 function reindex(){const ix={};T.forEach((t,i)=>ix[t.n]=i);S.recs=S.recs.filter(r=>ix[r.n]!==undefined);S.recs.forEach(r=>r.terr=ix[r.n])}
 async function load(silent){
   try{const d=await api("/api/data");apply(d);try{localStorage.setItem("rt_cache",JSON.stringify(d))}catch(e){}ready();return true}
-  catch(e){
-    if(e.auth)return false;
+  catch(e){if(e.auth)return false;
     try{const c=!ROLE&&localStorage.getItem("rt_cache");if(c){const dd=JSON.parse(c);dd.role="user";apply(dd);ready();toast("Sin conexión: se muestra la última copia. No podrás guardar hasta reconectar.");return true}}catch(x){}
-    if(!silent){toast("No hay conexión con el servidor");$("gErr").textContent="No hay conexión con el servidor. Reintenta."}
-    return false;
-  }
-}
+    if(!silent){toast("No hay conexión con el servidor");$("gErr").textContent="No hay conexión con el servidor. Reintenta."}return false}}
 function ready(){
-  $("gate").hidden=true;
-  $("sub").textContent=`Fontibón · Los Robles (33829) — ${N} territorios numerados igual que las tarjetas S-12-S`;
-  const showAdm=ROLE==="admin"&&BACK;
-  setAdminUI(showAdm);
-  if(!showAdm)$("adminCard").hidden=true;
-  selected=Math.max(0,Math.min(selected,N-1));
-  renderAll();fillAdmin();if(!adminDirty)loadAdmin();
-  if(!migChecked){migChecked=true;offerMigration()}
-}
-function offerMigration(){
-  try{if(localStorage.getItem("rt_mig"))return;localStorage.setItem("rt_mig","1");
-    const raw=localStorage.getItem(KEY),d=raw&&JSON.parse(raw);
-    if(d&&Array.isArray(d.recs)&&d.recs.length&&confirm(`Hay ${d.recs.length} registros guardados en este navegador (versión anterior). ¿Subirlos a la base de datos compartida?`))importRecs(d.recs)}catch(e){}
-}
+  $("gate").hidden=true;$("sub").textContent=`Fontibón · Los Robles (33829) · ${N} territorios`;
+  const adm=ROLE==="admin"&&BACK;$("logout").hidden=!adm;$("adminCard").hidden=!adm;$("resetCard").hidden=!adm;
+  selected=Math.max(0,Math.min(selected,N-1));renderAll();fillAdmin();if(!adminDirty)loadAdmin();
+  if(!migChecked){migChecked=true;offerMigration()}}
+function offerMigration(){try{if(localStorage.getItem("rt_mig"))return;localStorage.setItem("rt_mig","1");const raw=localStorage.getItem(KEY),d=raw&&JSON.parse(raw);
+  if(d&&Array.isArray(d.recs)&&d.recs.length&&confirm(`Hay ${d.recs.length} registros guardados en este navegador (versión anterior). ¿Subirlos a la base de datos compartida?`))importRecs(d.recs)}catch(e){}}
 async function importRecs(list){
   const out=list.map(r=>({id:r.id,n:r.n!=null?r.n:(T[r.terr]||{}).n,fecha:r.fecha,cap:r.cap||"",hecho:r.hecho||"",falta:r.falta||"",estado:r.estado})).filter(r=>r.n!=null);
-  try{for(let i=0;i<out.length;i+=400)await api("/api/recs",{method:"POST",body:JSON.stringify({bulk:out.slice(i,i+400)})});
-    await load(true);toast(`Se importaron ${out.length} registros`)}catch(e){toast("No se pudo importar: "+e.message)}
-}
+  try{for(let i=0;i<out.length;i+=400)await api("/api/recs",{method:"POST",body:JSON.stringify({bulk:out.slice(i,i+400)})});await load(true);toast(`Se importaron ${out.length} registros`)}catch(e){toast("No se pudo importar: "+e.message)}}
 
-/* ---------- pantalla principal ---------- */
+/* ---------- navegación ---------- */
+function show(){
+  document.querySelectorAll(".pg").forEach(p=>p.hidden=p.id!=="pg_"+tab);
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===tab));
+  ["v1","v2","v3"].forEach((v,i)=>$(v).hidden=rv!==i+1)}
+function go(t,r){tab=t;if(r)rv=r;show();scrollTo(0,0)}
+$("nav").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.t==="reg"&&tab==="reg"&&!editId)rv=1;go(b.dataset.t)};
+
+/* ---------- cálculos ---------- */
 function lastRec(t){let b=null;for(const r of S.recs){if(r.terr===t&&(!b||r.fecha>b.fecha||(r.fecha===b.fecha&&r.id>b.id)))b=r}return b}
 function status(t){const r=lastRec(t);return r?r.estado:"none"}
+function counts(k){const ids=T.map((t,i)=>(!k||t.z===k)?i:-1).filter(i=>i>=0);let c=0,p=0;ids.forEach(i=>{const s=status(i);if(s==="completo")c++;else if(s==="parcial")p++});return{c,p,n:ids.length-c-p,t:ids.length}}
+function suggest(k){ // primero con pendientes (la más antigua), luego sin registro
+  const ids=T.map((t,i)=>(!k||t.z===k)?i:-1).filter(i=>i>=0);
+  const pa=ids.filter(i=>status(i)==="parcial").sort((a,b)=>lastRec(a).fecha.localeCompare(lastRec(b).fecha));
+  if(pa.length)return pa[0];const no=ids.filter(i=>status(i)==="none");return no.length?no[0]:-1}
+const mini=c=>`<div class="mini"><i style="background:var(--ok);width:${c.c/(c.t||1)*100}%"></i><i style="background:var(--part);width:${c.p/(c.t||1)*100}%"></i></div>`;
+const zbtn=(k,id)=>{const c=counts(k);return `<button class="zbtn" data-z="${k}" style="border-left-color:${Z[k].c}"><b>${Z[k].n}</b><span>${c.c} completos · ${c.p} con pendientes · ${c.n} sin registro</span>${mini(c)}</button>`};
 
-function fillSelects(){
-  const o=T.map((t,i)=>`<option value="${i}">${esc(tname(i))}</option>`).join("");
-  $("terr").innerHTML=o;$("terr").value=selected;
-  const f=$("fT").value;$("fT").innerHTML='<option value="">Todos los territorios</option>'+o;$("fT").value=f;
-}
-function renderChips(){
-  $("chips").innerHTML=[`<button class="chip ${zf===""?"on":""}" data-z="">Todas</button>`].concat(ZK.map(k=>`<button class="chip ${zf===k?"on":""}" data-z="${k}"><i style="background:${Z[k].c}"></i>${Z[k].n}</button>`)).join("");
-}
-function renderGrid(){
-  $("zones").innerHTML=ZK.filter(k=>!zf||zf===k).map(k=>`<div class="zone"><h3><i style="background:${Z[k].c}"></i>${Z[k].n}</h3><div class="grid">`+
-    T.map((t,i)=>t.z!==k?"":`<button class="tile ${status(i)} ${i===selected?"sel":""}" data-i="${i}" title="${esc(tname(i))}" style="border-bottom-color:${Z[k].c}">${pad(t.n)}<small>${t.c}</small></button>`).join("")+`</div></div>`).join("");
-  let c=0,p=0;for(let i=0;i<N;i++){const s=status(i);if(s==="completo")c++;else if(s==="parcial")p++}
-  $("sC").textContent=c;$("sP").textContent=p;$("sN").textContent=N-c-p;
-  $("sPct").textContent=Math.round(c/(N||1)*100)+"%";$("bC").style.width=(c/(N||1)*100)+"%";$("bP").style.width=(p/(N||1)*100)+"%";
-  $("zstats").innerHTML=ZK.map(k=>{const ids=T.map((t,i)=>t.z===k?i:-1).filter(i=>i>=0);const cc=ids.filter(i=>status(i)==="completo").length;
-    return `<div class="zs" style="border-color:${Z[k].c}"><b>${Z[k].n}</b>${cc} de ${ids.length} completos</div>`}).join("");
-}
-let lastMap=null;
-function renderSel(){
-  const t=T[selected];if(!t)return;const z=Z[t.z];
-  $("selBadge").textContent=pad(t.n);$("selBadge").style.background=z.c;
-  $("selTitle").textContent=`Territorio ${pad(t.n)}`;
-  const r=lastRec(selected);
-  $("selSub").textContent=`Zona ${z.n} · ${t.c}`+(r?` · último registro ${fmt(r.fecha)} (${r.estado==="completo"?"completo":"con pendientes"})${r.cap?" · capitán "+r.cap:""}`:" · sin registro");
-  const u=embUrl(t);if(lastMap!==u){$("map").src=u;lastMap=u;$("lock").classList.remove("off")}
+/* ---------- render ---------- */
+function renderHome(){
+  const c=counts("");$("sC").textContent=c.c;$("sP").textContent=c.p;$("sN").textContent=c.n;
+  $("sPct").textContent=Math.round(c.c/(N||1)*100)+"%";$("bC").style.width=(c.c/(N||1)*100)+"%";$("bP").style.width=(c.p/(N||1)*100)+"%";
+  $("zstats").innerHTML=ZK.map(zbtn).join("");
+  const rows=[...S.recs].sort((a,b)=>b.fecha.localeCompare(a.fecha)||b.id-a.id).slice(0,5);
+  $("recent").innerHTML=rows.length?rows.map(recHtml.bind(null,false)).join(""):'<div class="empty">Aún no hay registros.</div>'}
+function renderZones(){$("zpick").innerHTML=ZK.map(zbtn).join("")}
+function renderTiles(){
+  if(!zf)return;const c=counts(zf);$("zTitle").textContent="2. Elige la tarjeta · "+Z[zf].n;
+  const f=[["","Todos",c.t],["none","Sin registro",c.n],["parcial","Con pendientes",c.p],["completo","Completos",c.c]];
+  $("sfchips").innerHTML=f.map(x=>`<button class="chip ${sf===x[0]?"on":""}" data-s="${x[0]}">${x[1]} (${x[2]})</button>`).join("");
+  const h=T.map((t,i)=>(t.z!==zf||(sf&&status(i)!==sf))?"":`<button class="tile ${status(i)}" data-i="${i}" title="${esc(tname(i))}">${pad(t.n)}<small>${t.c}</small></button>`).join("");
+  $("tiles").innerHTML=h||'<div class="empty" style="grid-column:1/-1">No hay tarjetas con este estado.</div>';
+  const s=suggest(zf);$("sugZ").hidden=s<0;if(s>=0)$("sugZ").textContent=`⚡ Siguiente sugerido: ${pad(T[s].n)} (${status(s)==="parcial"?"con pendientes":"sin registro"})`}
+function renderForm(){
+  const t=T[selected];if(!t)return;const z=Z[t.z],r=lastRec(selected);
+  $("selBadge").textContent=pad(t.n);$("selBadge").style.background=z.c;$("selTitle").textContent=`Territorio ${pad(t.n)}`;
+  $("selSub").textContent=`${z.n} · ${t.c}`+(r?` · último: ${fmt(r.fecha)} (${r.estado==="completo"?"completo":"con pendientes"})`:" · sin registro");
+  $("back3").textContent=editId?"← Cancelar edición":"← Volver a "+z.n;
   $("openMap").href=viewUrl(t);$("route").href=`https://www.google.com/maps/dir/?api=1&destination=${t.lat},${t.lng}`;
-  if(t.iv){$("thumbImg").src=imgUrl(t);$("thumbImg").alt=`Mapa del territorio ${pad(t.n)}`;$("thumb").style.display=""}else $("thumb").style.display="none";
-}
-function renderHint(){
-  const t=+$("terr").value,r=lastRec(t),h=$("hint");
-  if(!editId&&r&&r.falta){h.style.display="block";h.innerHTML=`<b>Pendiente del ${fmt(r.fecha)}:</b> ${esc(r.falta)}`}else h.style.display="none";
-}
+  if(t.iv){$("thumbImg").src=imgUrl(t);$("thumbImg").alt=`Tarjeta del territorio ${pad(t.n)}`;$("thumb").hidden=false}else $("thumb").hidden=true;
+  const h=$("hint");if(!editId&&r&&r.falta){h.style.display="block";h.innerHTML=`<b>Pendiente del ${fmt(r.fecha)}:</b> ${esc(r.falta)}`}else h.style.display="none"}
+function recHtml(acts,r){const t=T[r.terr];return `<div class="rec"><h4>Territorio ${pad(t.n)} <span class="zt" style="background:${Z[t.z].c}">${Z[t.z].n}</span> <span class="tag ${r.estado}">${r.estado==="completo"?"Completo":"Con pendientes"}</span> <span class="date">${fmt(r.fecha)}</span></h4>
+${r.cap?`<p><span class="k">Capitán:</span> ${esc(r.cap)}</p>`:""}${r.hecho?`<p><span class="k">Se realizó:</span> ${esc(r.hecho)}</p>`:""}${r.falta?`<p><span class="k">Faltó:</span> ${esc(r.falta)}</p>`:""}
+${acts?`<div class="acts"><button data-e="${r.id}">Editar</button>${isAdm()?`<button class="d" data-d="${r.id}">Eliminar</button>`:""}</div>`:""}</div>`}
 function renderList(){
   const q=$("q").value.toLowerCase(),ft=$("fT").value,fe=$("fE").value;
-  const rows=S.recs.filter(r=>r.terr<N&&(ft===""||r.terr===+ft)&&(!fe||r.estado===fe)&&(!q||(r.hecho+" "+r.falta+" "+(r.cap||"")+" "+tname(r.terr)).toLowerCase().includes(q)))
-    .sort((a,b)=>b.fecha.localeCompare(a.fecha)||b.id-a.id);
-  $("list").innerHTML=rows.length?rows.map(r=>{const t=T[r.terr];return `<div class="rec">
-    <h4>Territorio ${pad(t.n)} <span class="zt" style="background:${Z[t.z].c}">${Z[t.z].n} ${t.c}</span> <span class="tag ${r.estado}">${r.estado==="completo"?"Completo":"Con pendientes"}</span> <span class="date">${fmt(r.fecha)}</span></h4>
-    ${r.cap?`<p><span class="k">Capitán:</span> ${esc(r.cap)}</p>`:""}
-    ${r.hecho?`<p><span class="k">Se realizó:</span> ${esc(r.hecho)}</p>`:""}
-    ${r.falta?`<p><span class="k">Faltó:</span> ${esc(r.falta)}</p>`:""}
-    <div class="acts"><button data-e="${r.id}">Editar</button><button class="d" data-d="${r.id}">Eliminar</button></div></div>`}).join(""):'<div class="empty">Aún no hay registros. Elige un territorio y guarda el primero.</div>';
-}
-function setEstado(v){estado=v;document.querySelectorAll("#estado button").forEach(b=>{b.classList.toggle("on",b.dataset.v===v);b.setAttribute("aria-checked",b.dataset.v===v)})}
-function renderAll(){fillSelects();renderChips();renderGrid();renderSel();renderHint();renderList()}
-function resetForm(){editId=null;$("formTitle").textContent="Nuevo registro";$("cancel").style.display="none";$("cap").value="";$("hecho").value="";$("falta").value="";setEstado("parcial");$("fecha").value=today();renderHint()}
-function pick(i,scroll){selected=i;$("terr").value=i;renderGrid();renderSel();renderHint();if(scroll&&innerWidth<900)$("selCard").scrollIntoView({behavior:"smooth",block:"start"})}
+  const rows=S.recs.filter(r=>r.terr<N&&(ft===""||r.terr===+ft)&&(!fe||r.estado===fe)&&(!q||(r.hecho+" "+r.falta+" "+(r.cap||"")+" "+tname(r.terr)).toLowerCase().includes(q))).sort((a,b)=>b.fecha.localeCompare(a.fecha)||b.id-a.id);
+  $("list").innerHTML=rows.length?rows.map(recHtml.bind(null,true)).join(""):'<div class="empty">No hay registros con estos filtros.</div>'}
+function fillSelects(){const f=$("fT").value;$("fT").innerHTML='<option value="">Todos los territorios</option>'+T.map((t,i)=>`<option value="${i}">${esc(tname(i))}</option>`).join("");$("fT").value=f}
+function renderAll(){fillSelects();renderHome();renderZones();renderTiles();renderForm();renderList();renderReset();show()}
 
-$("chips").onclick=e=>{const b=e.target.closest(".chip");if(b){zf=b.dataset.z;renderChips();renderGrid()}};
-$("zones").onclick=e=>{const b=e.target.closest(".tile");if(b){if(editId)resetForm();pick(+b.dataset.i,true)}};
-$("terr").onchange=()=>pick(+$("terr").value,false);
+/* ---------- flujo de registro ---------- */
+function setEstado(v){estado=v;document.querySelectorAll("#estado button").forEach(b=>{b.classList.toggle("on",b.dataset.v===v);b.setAttribute("aria-checked",b.dataset.v===v)})}
+function resetForm(){editId=null;$("formTitle").textContent="3. Registro del territorio";let c="";try{c=localStorage.getItem("rt_cap")||""}catch(e){}$("cap").value=c;$("hecho").value="";$("falta").value="";setEstado("parcial");$("fecha").value=today()}
+function openZone(k){zf=k;sf="";renderTiles();go("reg",2)}
+function openForm(i){selected=i;resetForm();$("mapbox").hidden=true;$("mapBtn").textContent="🗺 Ver mapa";renderForm();go("reg",3)}
+$("zstats").onclick=$("zpick").onclick=e=>{const b=e.target.closest(".zbtn");if(b)openZone(b.dataset.z)};
+$("sugAll").onclick=()=>{const s=suggest("");if(s<0)return toast("¡Todos los territorios están completos!");zf=T[s].z;sf="";renderTiles();openForm(s)};
+$("sugZ").onclick=()=>{const s=suggest(zf);if(s>=0)openForm(s)};
+$("back2").onclick=()=>go("reg",1);
+$("back3").onclick=()=>{if(editId){resetForm();renderForm();go("hist")}else{zf=T[selected].z;renderTiles();go("reg",2)}};
+$("sfchips").onclick=e=>{const b=e.target.closest(".chip");if(b){sf=b.dataset.s;renderTiles()}};
+$("tiles").onclick=e=>{const b=e.target.closest(".tile");if(b)openForm(+b.dataset.i)};
 $("estado").onclick=e=>{const b=e.target.closest("button");if(b)setEstado(b.dataset.v)};
 $("falta").oninput=()=>{if(!editId&&$("falta").value.trim())setEstado("parcial")};
+$("mapBtn").onclick=()=>{const m=$("mapbox");m.hidden=!m.hidden;$("mapBtn").textContent=m.hidden?"🗺 Ver mapa":"🗺 Ocultar mapa";if(!m.hidden){const u=embUrl(T[selected]);if(lastMap!==u){$("map").src=u;lastMap=u}$("lock").classList.remove("off")}};
 $("lock").onclick=()=>$("lock").classList.add("off");
-$("allMap").onclick=()=>{$("map").src=embUrl(null);lastMap=null;$("lock").classList.remove("off")};
 $("thumb").onclick=()=>{const t=T[selected];$("dlgImg").src=imgUrl(t);$("dlgOpen").href=viewUrl(t);$("dlg").showModal()};
 $("dlgClose").onclick=()=>$("dlg").close();
 $("save").onclick=async()=>{
   const hecho=$("hecho").value.trim(),falta=$("falta").value.trim(),fecha=$("fecha").value,cap=$("cap").value.trim();
-  if(!T.length){toast("Aún no hay territorios cargados");return}
+  if(!T.length)return toast("Aún no hay territorios cargados");
   if(!fecha){toast("Falta la fecha");$("fecha").focus();return}
   if(!cap){toast("Falta el nombre del capitán");$("cap").focus();return}
   if(!hecho&&!falta){toast("Escribe qué se realizó o qué faltó");$("hecho").focus();return}
-  const ti=+$("terr").value,rec={id:editId||Date.now(),n:T[ti].n,fecha,cap,hecho,falta,estado},b=$("save");
-  b.disabled=true;
+  const rec={id:editId||Date.now(),n:T[selected].n,fecha,cap,hecho,falta,estado},b=$("save"),wasEdit=!!editId;b.disabled=true;
   try{await api("/api/recs",{method:"POST",body:JSON.stringify({rec})});
-    const full={...rec,terr:ti};
-    if(editId)S.recs=S.recs.map(r=>r.id===editId?full:r);else S.recs.push(full);
-    selected=ti;toast(editId?"Registro actualizado":"Registro guardado");resetForm();renderAll();
-  }catch(e){toast("No se guardó: "+e.message)}finally{b.disabled=false}
-};
-$("cancel").onclick=resetForm;
+    const full={...rec,terr:selected};if(editId)S.recs=S.recs.map(r=>r.id===editId?full:r);else S.recs.push(full);
+    try{localStorage.setItem("rt_cap",cap)}catch(e){}
+    toast(wasEdit?"Registro actualizado":"Registro guardado");resetForm();renderAll();
+    if(wasEdit)go("hist");else{zf=T[selected].z;renderTiles();go("reg",2)}
+  }catch(e){toast("No se guardó: "+e.message)}finally{b.disabled=false}};
+
+/* ---------- historial ---------- */
 $("list").onclick=async e=>{
   const ed=e.target.dataset.e,de=e.target.dataset.d;
-  if(ed){const r=S.recs.find(x=>x.id===+ed);editId=r.id;selected=r.terr;$("terr").value=r.terr;$("fecha").value=r.fecha;$("cap").value=r.cap||"";$("hecho").value=r.hecho;$("falta").value=r.falta;setEstado(r.estado);
-    $("formTitle").textContent="Editar registro";$("cancel").style.display="";renderGrid();renderSel();renderHint();$("formCard").scrollIntoView({behavior:"smooth"})}
-  if(de&&confirm("¿Eliminar este registro?")){
-    try{await api("/api/recs?id="+de,{method:"DELETE"});S.recs=S.recs.filter(r=>r.id!==+de);renderAll();toast("Registro eliminado")}catch(x){toast("No se eliminó: "+x.message)}}
-};
+  if(ed){const r=S.recs.find(x=>x.id===+ed);selected=r.terr;resetForm();editId=r.id;$("fecha").value=r.fecha;$("cap").value=r.cap||"";$("hecho").value=r.hecho;$("falta").value=r.falta;setEstado(r.estado);$("formTitle").textContent="Editar registro";renderForm();go("reg",3)}
+  if(de&&isAdm()&&confirm("¿Eliminar este registro?")){try{await api("/api/recs?id="+de,{method:"DELETE"});S.recs=S.recs.filter(r=>r.id!==+de);renderAll();toast("Registro eliminado")}catch(x){toast("No se eliminó: "+x.message)}}};
 ["q","fT","fE"].forEach(id=>$(id).addEventListener("input",renderList));
+
+/* ---------- datos ---------- */
 function download(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove()}
-$("csv").onclick=()=>{
-  const q=s=>'"'+String(s).replace(/"/g,'""')+'"';
+$("csv").onclick=()=>{const q=s=>'"'+String(s).replace(/"/g,'""')+'"';
   const lines=[["Territorio","Zona","Código","Fecha","Capitán","Se realizó","Faltó","Estado","Mapa"].map(q).join(",")];
   [...S.recs].filter(r=>r.terr<N).sort((a,b)=>a.terr-b.terr||a.fecha.localeCompare(b.fecha)).forEach(r=>{const t=T[r.terr];lines.push([pad(t.n),Z[t.z].n,t.c,r.fecha,r.cap||"",r.hecho,r.falta,r.estado==="completo"?"Completo":"Con pendientes",viewUrl(t)].map(q).join(","))});
-  download("territorios.csv","\ufeff"+lines.join("\r\n"),"text/csv;charset=utf-8");
-};
-
+  download("territorios.csv","\ufeff"+lines.join("\r\n"),"text/csv;charset=utf-8")};
 $("bk").onclick=()=>download("respaldo-territorios-"+today()+".json",JSON.stringify({recs:S.recs.map(({terr,...r})=>r)},null,2),"application/json");
 $("rs").onclick=()=>$("file").click();
-$("file").onchange=e=>{
-  const f=e.target.files[0];if(!f)return;const rd=new FileReader();
+$("file").onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();
   rd.onload=async()=>{let d;try{d=JSON.parse(rd.result);if(!Array.isArray(d.recs))throw 0}catch(x){toast("El archivo no es un respaldo válido");return}
     if(confirm(`Se subirán ${d.recs.length} registros a la base de datos (los que ya existan se actualizan). ¿Continuar?`))importRecs(d.recs)};
-  rd.readAsText(f);e.target.value="";
-};
+  rd.readAsText(f);e.target.value=""};
 
-/* ---------- administración de territorios ---------- */
+/* ---------- administración ---------- */
 $("aZ").innerHTML=ZK.map(k=>`<option value="${k}">${Z[k].n}</option>`).join("");
 function fillAdmin(){const v=$("aSel").value;$("aSel").innerHTML='<option value="">➕ Nuevo territorio</option>'+T.map((t,i)=>`<option value="${t.n}">${esc(tname(i))}</option>`).join("");$("aSel").value=v}
-function loadAdmin(){
-  pend=null;adminDirty=false;$("aImg").value="";$("aPrev").hidden=true;
+function loadAdmin(){pend=null;adminDirty=false;$("aImg").value="";$("aPrev").hidden=true;
   const t=T.find(x=>x.n===+$("aSel").value);
   if(!t){$("aN").value=T.reduce((m,x)=>Math.max(m,x.n),0)+1;$("aN").disabled=false;$("aC").value="";$("aLL").value="";$("aZm").value=18;$("aDel").hidden=true;return}
   $("aN").value=t.n;$("aN").disabled=true;$("aC").value=t.c;$("aZ").value=t.z;$("aLL").value=t.lat+", "+t.lng;$("aZm").value=t.zm;$("aDel").hidden=false;
-  if(t.iv){$("aPrev").src=imgUrl(t);$("aPrev").hidden=false}
-}
-$("aSel").onchange=loadAdmin;
-$("adminCard").addEventListener("input",()=>{adminDirty=true});
+  if(t.iv){$("aPrev").src=imgUrl(t);$("aPrev").hidden=false}}
+$("aSel").onchange=loadAdmin;$("adminCard").addEventListener("input",()=>{adminDirty=true});
 function shrink(file,max=1400,q=.82){return new Promise((ok,no)=>{const im=new Image(),u=URL.createObjectURL(file);
   im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
     const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL("image/jpeg",q))};
@@ -414,44 +303,42 @@ function shrink(file,max=1400,q=.82){return new Promise((ok,no)=>{const im=new I
 $("aImg").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{pend=await shrink(f);$("aPrev").src=pend;$("aPrev").hidden=false;adminDirty=true}catch(x){toast(x.message)}};
 $("aSave").onclick=async()=>{
   const n=parseInt($("aN").value,10),c=$("aC").value.trim(),z=$("aZ").value,zm=parseInt($("aZm").value,10),ll=($("aLL").value.match(/-?\d+(?:\.\d+)?/g)||[]).map(Number);
-  if(!(n>0))return toast("Número de territorio inválido");
-  if(!c)return toast("Falta el código (ej. F1)");
+  if(!(n>0))return toast("Número de territorio inválido");if(!c)return toast("Falta el código (ej. F1)");
   if(ll.length<2||Math.abs(ll[0])>90||Math.abs(ll[1])>180)return toast("Coordenadas inválidas: escribe «lat, lng»");
   if(!(zm>=1&&zm<=21))return toast("El zoom debe estar entre 1 y 21");
   if($("aSel").value===""&&T.some(t=>t.n===n))return toast("Ya existe un territorio con ese número");
-  try{await api("/api/terr",{method:"POST",body:JSON.stringify({t:{n,c,z,lat:ll[0],lng:ll[1],zm},img:pend||undefined})});
-    adminDirty=false;await load(true);$("aSel").value=String(n);loadAdmin();toast("Territorio guardado")}catch(e){toast("No se guardó: "+e.message)}
-};
-$("aDel").onclick=async()=>{
-  const t=T.find(x=>x.n===+$("aSel").value);if(!t)return;const k=S.recs.filter(r=>r.n===t.n).length;
+  try{await api("/api/terr",{method:"POST",body:JSON.stringify({t:{n,c,z,lat:ll[0],lng:ll[1],zm},img:pend||undefined})});adminDirty=false;await load(true);$("aSel").value=String(n);loadAdmin();toast("Territorio guardado")}catch(e){toast("No se guardó: "+e.message)}};
+$("aDel").onclick=async()=>{const t=T.find(x=>x.n===+$("aSel").value);if(!t)return;const k=S.recs.filter(r=>r.n===t.n).length;
   if(!confirm(`¿Eliminar el territorio ${pad(t.n)}${k?` y sus ${k} registros`:""}? No se puede deshacer.`))return;
-  try{await api("/api/terr?n="+t.n,{method:"DELETE"});$("aSel").value="";adminDirty=false;await load(true);loadAdmin();toast("Territorio eliminado")}catch(e){toast("No se eliminó: "+e.message)}
-};
+  try{await api("/api/terr?n="+t.n,{method:"DELETE"});$("aSel").value="";adminDirty=false;await load(true);loadAdmin();toast("Territorio eliminado")}catch(e){toast("No se eliminó: "+e.message)}};
 
-/* ---------- botón de administración (solo con #admin) ---------- */
-function setAdminUI(on){
-  let b=$("adminBtn");
-  if(on&&!b){b=document.createElement("button");b.id="adminBtn";b.textContent="⚙ Administrar";
-    b.onclick=()=>{const c=$("adminCard");c.hidden=!c.hidden;if(!c.hidden)c.scrollIntoView({behavior:"smooth"})};
-    document.querySelector("header.top .in").prepend(b)}
-  if(!on&&b)b.remove();
-  $("logout").hidden=!on;
-}
-function boot(){
-  if(BACK){try{CODE=CODE||localStorage.getItem("rt_code")||""}catch(e){}}else{CODE="";$("gate").hidden=true}
-  if(BACK&&!CODE){ROLE="";showGate("")}else{$("gErr").textContent="";load()}
-}
+/* ---------- reiniciar ciclo (admin) ---------- */
+function renderReset(){
+  const cnt=k=>S.recs.filter(r=>T[r.terr]&&(!k||T[r.terr].z===k)).length;
+  const row=(k,l)=>`<div class="rrow"><div><b>${l}</b><br><span class="sub">${cnt(k)} registros</span></div><button class="d" data-k="${k||"all"}" ${cnt(k)?"":"disabled"}>Reiniciar</button></div>`;
+  $("resetList").innerHTML=ZK.map(k=>row(k,Z[k].n)).join("")+row("","Todos los grupos")}
+$("resetList").onclick=async e=>{
+  const b=e.target.closest("button");if(!b||!isAdm())return;
+  const k=b.dataset.k==="all"?"":b.dataset.k,label=k?"el grupo "+Z[k].n:"TODOS los grupos";
+  const list=S.recs.filter(r=>T[r.terr]&&(!k||T[r.terr].z===k));if(!list.length)return;
+  if(!confirm(`Vas a reiniciar ${label}: se borrarán ${list.length} registros y sus territorios quedarán «sin registro».\n\nSe descargará un respaldo antes de borrar. ¿Continuar?`))return;
+  download("respaldo-antes-de-reiniciar-"+(k||"todos")+"-"+today()+".json",JSON.stringify({recs:list.map(({terr,...r})=>r)},null,2),"application/json");
+  document.querySelectorAll("#resetList button").forEach(x=>x.disabled=true);let fail=0,done=0;
+  for(let i=0;i<list.length;i+=5){
+    await Promise.all(list.slice(i,i+5).map(r=>api("/api/recs?id="+r.id,{method:"DELETE"}).catch(()=>{fail++})));
+    done=Math.min(i+5,list.length);toast(`Reiniciando… ${done} de ${list.length}`)}
+  await load(true);renderReset();
+  toast(fail?`Se reinició con ${fail} errores: revisa y repite`:`Listo: ${label} reiniciado`)};
+
+/* ---------- acceso y actualización ---------- */
+function boot(){if(BACK){try{CODE=CODE||localStorage.getItem("rt_code")||""}catch(e){}}else{CODE="";$("gate").hidden=true}
+  if(BACK&&!CODE){ROLE="";showGate("")}else{$("gErr").textContent="";load()}}
 addEventListener("hashchange",()=>{BACK=location.hash==="#admin";boot()});
-
-/* ---------- acceso y actualización automática ---------- */
 $("gForm").onsubmit=async e=>{e.preventDefault();const v=$("gCode").value.trim();if(!v)return;CODE=v;$("gErr").textContent="Verificando…";
   if(await load()){if(ROLE!=="admin"){showGate("Ese código no es de administrador");return}try{localStorage.setItem("rt_code",CODE)}catch(x){}}};
 $("logout").onclick=()=>{CODE="";try{localStorage.removeItem("rt_code")}catch(e){}BACK=false;history.replaceState(null,"",location.pathname+location.search);$("adminCard").hidden=true;load(true)};
-const idle=()=>ROLE&&!editId&&!$("cap").value&&!$("hecho").value&&!$("falta").value&&!adminDirty;
+const idle=()=>ROLE&&!editId&&rv!==3&&!adminDirty;
 setInterval(()=>{if(!document.hidden&&idle())load(true)},60000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&idle())load(true)});
-$("fecha").value=today();
-boot();
-</script>
-</body>
-</html>
+resetForm();boot();
+</script></body></html>
