@@ -114,7 +114,7 @@ dialog{border:1px solid var(--line);border-radius:12px;background:var(--panel);c
   <div class="filters"><input type="search" id="q" placeholder="Buscar en el texto…" aria-label="Buscar"><select id="fT" aria-label="Filtrar por territorio"></select><select id="fE" aria-label="Filtrar por estado"><option value="">Todos los estados</option><option value="parcial">Con pendientes</option><option value="completo">Completos</option></select></div>
   <div id="list"></div></div></section>
 
-<!-- MÁS -->
+<!-- MÁS (solo administrador) -->
 <section class="pg" id="pg_mas" hidden>
   <div class="card"><h2>Datos</h2><div class="row" style="margin-top:0"><button id="csv">Exportar a CSV</button><button id="bk">Descargar respaldo</button><button id="rs">Restaurar respaldo</button><input type="file" id="file" accept=".json" hidden></div>
   <p class="note">Los registros se guardan en la base de datos y todos los hermanos ven lo mismo. La página se actualiza sola cada minuto.</p></div>
@@ -134,7 +134,7 @@ dialog{border:1px solid var(--line);border-radius:12px;background:var(--panel);c
 </section>
 </div>
 
-<nav id="nav"><button data-t="inicio" class="on"><span>📊</span>Inicio</button><button data-t="reg"><span>✏️</span>Registrar</button><button data-t="hist"><span>📋</span>Historial</button><button data-t="mas"><span>⚙️</span>Más</button></nav>
+<nav id="nav"><button data-t="inicio" class="on"><span>📊</span>Inicio</button><button data-t="reg"><span>✏️</span>Registrar</button><button data-t="hist"><span>📋</span>Historial</button><button data-t="mas" hidden><span>⚙️</span>Más</button></nav>
 <dialog id="dlg"><img id="dlgImg" alt=""><div class="row"><a class="btn" id="dlgOpen" target="_blank" rel="noopener">Abrir en el mapa ↗</a><button id="dlgClose">Cerrar</button></div></dialog>
 <div class="toast" id="toast" role="status"></div>
 
@@ -175,6 +175,8 @@ async function load(silent){
 function ready(){
   $("gate").hidden=true;$("sub").textContent=`Fontibón · Los Robles (33829) · ${N} territorios`;
   const adm=ROLE==="admin"&&BACK;$("logout").hidden=!adm;$("adminCard").hidden=!adm;$("resetCard").hidden=!adm;
+  document.querySelector('#nav button[data-t="mas"]').hidden=!adm;
+  if(!adm&&tab==="mas")tab="inicio";
   selected=Math.max(0,Math.min(selected,N-1));renderAll();fillAdmin();if(!adminDirty)loadAdmin();
   if(!migChecked){migChecked=true;offerMigration()}}
 function offerMigration(){try{if(localStorage.getItem("rt_mig"))return;localStorage.setItem("rt_mig","1");const raw=localStorage.getItem(KEY),d=raw&&JSON.parse(raw);
